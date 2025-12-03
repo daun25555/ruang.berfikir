@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruang Berfikir - Platform Pendidikan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container header-content">
+        <h1 class="logo" onclick="window.location.href='#home'">
+          Ruang Berfikir
+        </h1>
+        <nav class="nav-desktop" role="navigation" aria-label="Main navigation">
+          <a href="#home">Beranda</a>
+          <a href="#about">Tentang</a>
+          <a href="#courses">Kursus</a>
+          <a href="#quiz">🎮 Kuis</a>
+          <a href="#rewards">🏆 Hadiah</a>
+          <a href="#contact">Kontak</a>
+        </nav>
+        <div class="header-actions">
+          <div class="search-container">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Cari kursus..."
+              aria-label="Cari kursus"
+              class="search-input"
+            />
+            <button class="search-button" aria-label="Tombol pencarian">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </button>
+          </div>
+          <button id="login-btn" class="btn btn-primary">Login</button>
+          <div id="user-section" class="hidden">
+            <div class="points-badge">
+              <span>⭐</span>
+              <span id="user-points">0</span>
+              <span class="text-xs">poin</span>
+            </div>
+            <span id="user-name"></span>
+            <button id="logout-btn" class="btn btn-primary">Logout</button>
+          </div>
+          <button
+            id="mobile-menu-button"
+            class="mobile-menu-btn"
+            aria-label="Toggle menu mobile"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="mobile-menu hidden">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#courses">Kursus</a>
+        <a href="#quiz">🎮 Kuis</a>
+        <a href="#rewards">🏆 Hadiah</a>
+        <a href="#contact">Kontak</a>
+      </div>
+    </header>
+
+    <!-- MODAL LOGIN -->
+    <div id="login-modal" class="modal hidden" role="dialog">
+      <div class="modal-content">
+        <h2 class="modal-title">Login</h2>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="username" class="form-label">Username</label>
+            <input id="username" type="text" class="form-input" required />
+            <p id="username-error" class="error-message">
+              Username harus diisi
+            </p>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" class="form-input" required />
+            <p id="password-error" class="error-message">
+              Password minimal 6 karakter
+            </p>
+          </div>
+          <button type="submit" id="login-submit" class="btn btn-dark btn-full">
+            Login
+          </button>
+        </form>
+        <button id="close-login" class="close-btn">Tutup</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h2>Selamat Datang di Ruang Berfikir</h2>
+          <p>
+            Platform pendidikan online terbaik untuk mengembangkan pemikiran
+            kritis dan pengetahuan Anda.
+          </p>
+          <a href="#courses" class="btn btn-primary">Lihat Kursus</a>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+            alt="Ilustrasi pembelajaran online"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- MY COURSES -->
+    <section id="my-courses" class="section section-white hidden">
+      <div class="container">
+        <h2 class="section-title">Kursus Saya</h2>
+        <p class="section-subtitle">Melanjutkan pembelajaran Anda</p>
+        <div id="enrolled-courses" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section-white">
+      <div class="container">
+        <h2 class="section-title">Tentang Ruang Berfikir</h2>
+        <div class="about-content">
+          <img
+            class="about-image"
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+            alt="Tim Ruang Berfikir"
+          />
+          <div class="about-text">
+            <p>
+              Ruang Berfikir adalah platform pendidikan online dengan akses
+              pendidikan berkualitas bagi semua orang.
+            </p>
+            <p>
+              Kami menawarkan berbagai kursus dari berbagai bidang ilmu,
+              diajarkan oleh instruktur berpengalaman.
+            </p>
+            <p>
+              Dengan teknologi modern, Ruang Berfikir membantu Anda
+              mengembangkan keterampilan untuk masa depan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="section section-gradient">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">🎮 Kuis Berhadiah</h2>
+          <p class="section-subtitle">
+            Jawab pertanyaan dan kumpulkan poin untuk hadiah menarik!
+          </p>
+        </div>
+        <div>
+          <div class="quiz-stats">
+            <div class="stat-card">
+              <div class="stat-value purple" id="total-points">0</div>
+              <div class="stat-label">Total Poin</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value blue" id="quiz-streak">0</div>
+              <div class="stat-label">
+                Streak <span class="streak-flame">🔥</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value green" id="quiz-completed">0</div>
+              <div class="stat-label">Kuis Selesai</div>
+            </div>
+          </div>
+          <div id="quiz-card" class="quiz-card">
+            <div>
+              <div class="quiz-header">
+                <span class="quiz-meta"
+                  >Pertanyaan <span id="question-number">1</span> dari 5</span
+                >
+                <span class="quiz-points"
+                  >+<span id="question-points">10</span> poin</span
+                >
+              </div>
+              <h3 id="question-text" class="question-text">
+                Memuat pertanyaan...
+              </h3>
+              <div id="quiz-options" class="quiz-options"></div>
+            </div>
+            <div class="quiz-footer">
+              <button id="skip-question" class="btn-text">Lewati</button>
+              <button id="next-question" class="btn btn-purple" disabled>
+                Selanjutnya
+              </button>
+            </div>
+          </div>
+          <div id="quiz-complete" class="quiz-complete hidden">
+            <div class="emoji-large">🎉</div>
+            <h3 class="complete-title">Kuis Selesai!</h3>
+            <p class="complete-text">
+              Anda mendapatkan
+              <span id="earned-points" class="earned-points">0</span> poin
+            </p>
+            <p class="complete-text">Skor: <span id="quiz-score">0</span>/5</p>
+            <button id="restart-quiz" class="btn btn-purple">
+              Mulai Kuis Baru
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section id="rewards" class="section section-white">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">🏆 Tukar Poin Anda</h2>
+          <p class="section-subtitle">
+            Dapatkan akses video kursus gratis dengan poin yang terkumpul
+          </p>
+        </div>
+        <div class="grid grid-3">
+          <div
+            class="reward-card"
+            data-reward="matematika-video"
+            data-cost="50"
+          >
+            <div class="reward-header">
+              <div class="reward-icon">📐</div>
+              <h3 class="reward-title">Video Matematika Dasar</h3>
+              <p class="reward-desc">5 video pembelajaran lengkap</p>
+            </div>
+            <div class="reward-footer">
+              <div class="reward-cost">
+                <span class="cost-label">Harga:</span>
+                <span class="cost-value">50 poin</span>
+              </div>
+              <button class="redeem-btn btn btn-purple btn-full">
+                Tukar Sekarang
+              </button>
+            </div>
+          </div>
+          <div class="reward-card" data-reward="inggris-video" data-cost="75">
+            <div class="reward-header">
+              <div class="reward-icon">🗣️</div>
+              <h3 class="reward-title">Video Bahasa Inggris</h3>
+              <p class="reward-desc">7 video conversation practice</p>
+            </div>
+            <div class="reward-footer">
+              <div class="reward-cost">
+                <span class="cost-label">Harga:</span>
+                <span class="cost-value">75 poin</span>
+              </div>
+              <button class="redeem-btn btn btn-purple btn-full">
+                Tukar Sekarang
+              </button>
+            </div>
+          </div>
+          <div class="reward-card" data-reward="python-video" data-cost="100">
+            <div class="reward-header">
+              <div class="reward-icon">🐍</div>
+              <h3 class="reward-title">Video Python Programming</h3>
+              <p class="reward-desc">10 video project-based learning</p>
+            </div>
+            <div class="reward-footer">
+              <div class="reward-cost">
+                <span class="cost-label">Harga:</span>
+                <span class="cost-value">100 poin</span>
+              </div>
+              <button class="redeem-btn btn btn-purple btn-full">
+                Tukar Sekarang
+              </button>
+            </div>
+          </div>
+          <div class="reward-card" data-reward="design-video" data-cost="120">
+            <div class="reward-header">
+              <div class="reward-icon">🎨</div>
+              <h3 class="reward-title">Video Desain Grafis</h3>
+              <p class="reward-desc">12 video Adobe Photoshop</p>
+            </div>
+            <div class="reward-footer">
+              <div class="reward-cost">
+                <span class="cost-label">Harga:</span>
+                <span class="cost-value">120 poin</span>
+              </div>
+              <button class="redeem-btn btn btn-purple btn-full">
+                Tukar Sekarang
+              </button>
+            </div>
+          </div>
+          <div class="reward-card" data-reward="marketing-video" data-cost="90">
+            <div class="reward-header">
+              <div class="reward-icon">📱</div>
+              <h3 class="reward-title">Video Digital Marketing</h3>
+              <p class="reward-desc">8 video strategi pemasaran</p>
+            </div>
+            <div class="reward-footer">
+              <div class="reward-cost">
+                <span class="cost-label">Harga:</span>
+                <span class="cost-value">90 poin</span>
+              </div>
+              <button class="redeem-btn btn btn-purple btn-full">
+                Tukar Sekarang
+              </button>
+            </div>
+          </div>
+          <div class="reward-card" data-reward="data-video" data-cost="150">
+            <div class="reward-header">
+              <div class="reward-icon">📊</div>
+              <h3 class="reward-title">Video Data Science</h3>
+              <p class="reward-desc">15 video analisis data & ML</p>
+            </div>
+            <div class="reward-footer">
+              <div class="reward-cost">
+                <span class="cost-label">Harga:</span>
+                <span class="cost-value">150 poin</span>
+              </div>
+              <button class="redeem-btn btn btn-purple btn-full">
+                Tukar Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="my-rewards-section" class="hidden" style="margin-top: 4rem">
+          <h3 class="section-title">Video Kursus Saya</h3>
+          <div id="my-rewards" class="grid grid-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" class="section section-gray">
+      <div class="container">
+        <h2 class="section-title">Kursus Kami</h2>
+        <div id="courses-grid" class="grid grid-3">
+          <div
+            class="card"
+            style="position: relative"
+            data-course="matematika-dasar"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+              class="card-image"
+              alt="Matematika Dasar"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Matematika Dasar</h3>
+              <p class="card-text">
+                Kursus matematika dasar untuk pemula dengan metode pembelajaran
+                interaktif.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 150.000</span>
+                <button
+                  class="enroll-btn btn btn-dark"
+                  data-course="matematika-dasar"
+                  data-title="Matematika Dasar"
+                >
+                  Daftar Kursus
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card"
+            style="position: relative"
+            data-course="bahasa-inggris"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80"
+              class="card-image"
+              alt="Bahasa Inggris"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Bahasa Inggris</h3>
+              <p class="card-text">
+                Tingkatkan kemampuan grammar, vocabulary, dan speaking Anda.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 200.000</span>
+                <button
+                  class="enroll-btn btn btn-dark"
+                  data-course="bahasa-inggris"
+                  data-title="Bahasa Inggris"
+                >
+                  Daftar Kursus
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card"
+            style="position: relative"
+            data-course="pemrograman-python"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80"
+              class="card-image"
+              alt="Pemrograman Python"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Pemrograman Python</h3>
+              <p class="card-text">
+                Belajar Python dari dasar hingga mahir dengan project praktis.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 250.000</span>
+                <button
+                  class="enroll-btn btn btn-dark"
+                  data-course="pemrograman-python"
+                  data-title="Pemrograman Python"
+                >
+                  Daftar Kursus
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card"
+            style="position: relative"
+            data-course="desain-grafis"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80"
+              class="card-image"
+              alt="Desain Grafis"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Desain Grafis</h3>
+              <p class="card-text">
+                Kuasai Adobe Photoshop dan Illustrator untuk karir desainer.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 300.000</span>
+                <button
+                  class="enroll-btn btn btn-dark"
+                  data-course="desain-grafis"
+                  data-title="Desain Grafis"
+                >
+                  Daftar Kursus
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card"
+            style="position: relative"
+            data-course="digital-marketing"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+              class="card-image"
+              alt="Digital Marketing"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Digital Marketing</h3>
+              <p class="card-text">
+                Strategi pemasaran digital untuk bisnis modern dan startup.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 275.000</span>
+                <button
+                  class="enroll-btn btn btn-dark"
+                  data-course="digital-marketing"
+                  data-title="Digital Marketing"
+                >
+                  Daftar Kursus
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card"
+            style="position: relative"
+            data-course="data-science"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+              class="card-image"
+              alt="Data Science"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Data Science</h3>
+              <p class="card-text">
+                Analisis data dan machine learning untuk data scientist pemula.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 350.000</span>
+                <button
+                  class="enroll-btn btn btn-dark"
+                  data-course="data-science"
+                  data-title="Data Science"
+                >
+                  Daftar Kursus
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="no-results">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <p class="no-results-title">Tidak ada kursus yang ditemukan</p>
+          <p>Coba kata kunci lain</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-dark">
+      <div class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Informasi Kontak</h3>
+            <div class="info-group">
+              <p class="info-label">Alamat:</p>
+              <p>Jl.jawaaaa</p>
+            </div>
+            <div class="info-group">
+              <p class="info-label">Telepon:</p>
+              <p>083277423642</p>
+            </div>
+            <div class="info-group">
+              <p class="info-label">Email:</p>
+              <p>info@ruangberfikir.com</p>
+            </div>
+          </div>
+          <div class="contact-form-container">
+            <h3 class="contact-form-title">Kritik dan Saran</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="contact-name"
+                  placeholder="Nama"
+                  class="form-input"
+                  style="background: #fff; color: #000"
+                  required
+                />
+                <p id="name-error" class="error-message">Nama harus diisi</p>
+              </div>
+              <div class="form-group">
+                <input
+                  type="email"
+                  id="contact-email"
+                  placeholder="Email"
+                  class="form-input"
+                  style="background: #fff; color: #000"
+                  required
+                />
+                <p id="email-error" class="error-message">Email tidak valid</p>
+              </div>
+              <div class="form-group">
+                <textarea
+                  id="contact-message"
+                  rows="4"
+                  placeholder="Pesan"
+                  class="form-input"
+                  style="background: #fff; color: #000"
+                  required
+                ></textarea>
+                <p id="message-error" class="error-message">
+                  Pesan harus diisi (minimal 10 karakter)
+                </p>
+              </div>
+              <button type="submit" id="contact-submit" class="btn btn-primary">
+                Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2025 Ruang Berfikir - Platform Pendidikan.</p>
+      <p class="footer-subtitle">TUGAS MUHAMMAD ADRA GUNTARA UTAMA XI PPLG 1</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/rewards.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
